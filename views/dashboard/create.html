@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>Crear Nuevo Post</h2>
+            <form method="POST" action="{{ url_for('dashboard_controller.create') }}">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Título</label>
+                    <input type="text" class="form-control" name="title" required value="{{ request.form.title or '' }}">
+                </div>
+                <div class="mb-3">
+                    <label for="content" class="form-label">Contenido</label>
+                    <textarea class="form-control" name="content" rows="6" required>{{ request.form.content or '' }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Publicar Post</button>
+                <a href="{{ url_for('dashboard_controller.index') }}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

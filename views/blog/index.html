@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+    <h2>Últimas Publicaciones</h2>
+    <hr>
+    
+    {% for post in posts %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">{{ post.title }}</h4>
+                
+                <p class="card-text">{{ post.content | truncate(250, True) }}</p>
+                
+                <footer class="blockquote-footer mt-2">
+                    Publicado por **{{ post.author }}** el 
+                    <cite title="Fecha">{{ post.created_at }}</cite>
+                </footer>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            Aún no hay publicaciones. Sé el primero en <a href="{{ url_for('dashboard_controller.index') }}" class="alert-link">publicar</a>.
+        </div>
+    {% endfor %}
+    
+{% endblock %}
